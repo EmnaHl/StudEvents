@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="#{search.button} + ' - studEvent'">Search Results</title>
+  <style th:inline="css">
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --rouge-brique: #ae442b;
+      --rouge-hover: #8e3522;
+      --beige-clair: #fdfaf5;
+      --beige-fonce: #f2e8da;
+      --texte-sombre: #432e2a;
+      --blanc: #ffffff;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--beige-clair);
+      color: var(--texte-sombre);
+    }
+
+    /* Header avec sélecteur de langue */
+    header {
+      background: var(--blanc);
+      border-bottom: 1px solid var(--beige-fonce);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(67, 46, 42, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo { font-size: 24px; font-weight: 700; color: var(--rouge-brique); text-decoration: none; }
+
+    .language-switcher a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--blanc);
+      color: var(--rouge-brique);
+      border: 1px solid var(--beige-fonce);
+      transition: all 0.2s ease;
+    }
+    .language-switcher a:hover {
+      background: var(--rouge-brique);
+      color: var(--blanc);
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--rouge-brique);
+      font-weight: 600;
+      padding: 8px 16px;
+      background: var(--beige-fonce);
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    .back-link:hover { background: #e6d5c1; }
+
+    .main-container { max-width: 1200px; margin: 40px auto; padding: 0 24px; }
+    .results-header { margin-bottom: 32px; border-bottom: 2px solid var(--beige-fonce); padding-bottom: 16px; }
+    .results-header span { color: var(--rouge-brique); font-style: italic; }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .event-card {
+      background: var(--blanc);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(67, 46, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+    .event-card:hover { transform: translateY(-8px); }
+
+    .event-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: var(--beige-fonce);
+    }
+
+    .event-content { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .event-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .event-desc { font-size: 14px; opacity: 0.8; flex: 1; margin-bottom: 16px; }
+
+    .interest-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--beige-clair);
+      color: var(--rouge-brique);
+      border: 2px solid var(--rouge-brique);
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .interest-btn:hover { background: var(--rouge-brique); color: var(--blanc); }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a th:href="@{/home}" class="logo">studEvent</a>
+
+  <div class="header-right">
+    <div class="language-switcher">
+      <a th:href="@{/search(keyword=${keyword}, lang=${#locale.language == 'fr' ? 'en' : 'fr'})}"
+         th:text="${#locale.language == 'fr' ? '🇬🇧 EN' : '🇫🇷 FR'}"></a>
+    </div>
+    <a th:href="@{/home}" class="back-link" th:text="#{nav.back}">⬅ Back Home</a>
+  </div>
+</header>
+
+<div class="main-container">
+  <div class="results-header">
+    <h2> [[#{search.button}]]: <span th:text="${keyword}"></span></h2>
+  </div>
+
+  <div th:if="${events == null or events.isEmpty()}" style="text-align: center; padding: 50px;">
+    <p style="font-size: 18px;" th:text="#{events.none.title}">No events found 😢</p>
+  </div>
+
+  <div class="events-grid">
+    <div th:each="e : ${events}" class="event-card">
+
+      <img th:src="@{/images/{name}(name=${e.imageName})}" alt="Event Image" class="event-image">
+
+      <div class="event-content">
+        <h3 class="event-title" th:text="${e.title}"></h3>
+        <p class="event-desc" th:text="${e.description}"></p>
+
+        <p style="font-size: 13px; margin-bottom: 15px; border-top: 1px solid var(--beige-fonce); padding-top: 10px;">
+          📍 <span th:text="${e.location}"></span>
+        </p>
+
+        <a th:href="@{/interest/{id}(id=${e.id})}" class="interest-btn">
+          ❤️ [[#{events.interested}]]
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

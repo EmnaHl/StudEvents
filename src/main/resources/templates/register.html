@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{register.button} + ' - studEvent'">Register - studEvent</title>
+    <style th:inline="css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rouge-brique: #ae442b;
+            --rouge-hover: #8e3522;
+            --beige-clair: #fdfaf5;
+            --beige-fonce: #f2e8da;
+            --texte-sombre: #432e2a;
+            --blanc: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(174, 68, 43, 0.1), rgba(174, 68, 43, 0.1)),
+            var(--beige-clair);
+            padding: 20px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .language-switcher a {
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--blanc);
+            color: var(--rouge-brique);
+            transition: all 0.2s ease;
+            border: 1px solid var(--beige-fonce);
+            display: inline-block;
+        }
+
+        .language-switcher a:hover {
+            background: var(--rouge-brique);
+            color: var(--blanc);
+            transform: translateY(-2px);
+        }
+
+        .register-container {
+            background: var(--blanc);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(67, 46, 42, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid var(--beige-fonce);
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            background: var(--rouge-brique);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .logo svg {
+            width: 34px;
+            height: 34px;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--texte-sombre);
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--texte-sombre);
+            opacity: 0.7;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: var(--texte-sombre);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--beige-fonce);
+            border-radius: 10px;
+            font-size: 16px;
+            background: var(--beige-clair);
+            transition: all 0.2s ease;
+            outline: none;
+            color: var(--texte-sombre);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--rouge-brique);
+            background: var(--blanc);
+        }
+
+        .error-message {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: var(--rouge-brique);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--rouge-hover);
+            box-shadow: 0 8px 16px rgba(174, 68, 43, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--texte-sombre);
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .login-link a {
+            color: var(--rouge-brique);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .register-container { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="language-switcher">
+    <a th:href="${#locale.language == 'fr' ? '?lang=en' : '?lang=fr'}"
+       th:text="${#locale.language == 'fr' ? '🇬🇧 EN' : '🇫🇷 FR'}"></a>
+</div>
+
+<div class="register-container">
+    <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+    </div>
+
+    <h2 th:text="#{register.title}">Create Account</h2>
+    <p class="subtitle" th:text="#{register.subtitle}">Join the studEvent community</p>
+
+    <div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+    <form th:action="@{/register}" method="post">
+        <div class="form-group">
+            <label for="name" th:text="#{register.name}">Full Name</label>
+            <input type="text" id="name" name="name" th:placeholder="#{register.name.placeholder}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email" th:text="#{register.email}">Email</label>
+            <input type="email" id="email" name="email" th:placeholder="#{register.email.placeholder}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password" th:text="#{register.password}">Password</label>
+            <input type="password" id="password" name="password" th:placeholder="#{register.password.placeholder}" required>
+        </div>
+
+        <button type="submit" th:text="#{register.button}">Register</button>
+    </form>
+
+    <p class="login-link">
+        <span th:text="#{register.already}">Already have an account?</span>
+        <a th:href="@{/login}" th:text="#{register.signin}">Sign in</a>
+    </p>
+</div>
+
+</body>
+</html>
